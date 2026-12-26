@@ -1,0 +1,4 @@
+# cmd.exe satır sonlarında CRLF ister; dosya nereden indirilirse indirilsin bayt bayt aynı kalsın.
+*.bat -text
+*.command text eol=lf
+web/vendor/** -diff linguist-vendored
