@@ -20,8 +20,9 @@
 
   <div data-step="devices">
     <h2>Hangi robotu süreceksin?</h2>
+    <p><b class="mail"></b> hesabı bağlı.</p>
     <div id="devices"></div>
-    <button class="button plain" data-logout>Hesaptan çık</button>
+    <button class="button plain" data-logout>Başka hesapla bağlan</button>
   </div>
 
   <div data-step="busy">
@@ -29,7 +30,14 @@
     <p id="busy-text"></p>
     <div class="track" aria-hidden="true"><i></i></div>
     <button class="button plain" id="busy-retry" hidden>Yeniden dene</button>
-    <button class="button plain" id="busy-logout" data-logout hidden>Hesaptan çık</button>
+    <button class="button plain" id="busy-logout" data-logout hidden>Başka hesapla bağlan</button>
+  </div>
+
+  <div data-step="account">
+    <h2>Hesabı değiştir</h2>
+    <p>Şu an <b class="mail"></b> hesabı bağlı. Çıkınca giriş bilgisi bu bilgisayardan silinir. Yerleştirdiğin eşyalar kalır.</p>
+    <button class="button strong" data-logout>Çık ve başka hesapla bağlan</button>
+    <button class="button plain" id="account-keep">Vazgeç</button>
   </div>
 
   <div data-step="safety">

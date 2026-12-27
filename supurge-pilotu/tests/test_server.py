@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import contextlib
+import json
 import math
 import stat
 import sys
@@ -247,6 +248,25 @@ async def test_oturum_saklanir_ve_sonraki_acilista_kod_istenmez(tmp_path):
         await w.close()
 
 
+async def test_surerken_hesap_degistirilir(tmp_path):
+    robot = FakeS8()
+    async with stage(tmp_path, S8Simulator(robot)) as s:
+        w = await s.signed_in()
+        await w.send('arm', on=True)
+        await w.until('armed', on=True)
+        await w.send('logout')
+        assert (await w.until('session', phase='signed_out'))['email'] is None
+        assert robot.state != 7, 'eski hesabın robotu kumanda kipinde bırakılmaz'
+
+        await w.send('code', email='veli@example.com')
+        await w.until('session', phase='code_sent')
+        await w.send('login', code=CODE)
+        assert (await w.until('session', phase='ready'))['email'] == 'veli@example.com'
+        await w.until('map')
+        assert json.loads((tmp_path / 'ayar' / 'hesap.json').read_text('utf-8'))['email'] == 'veli@example.com'
+        await w.close()
+
+
 async def test_birden_fazla_robotta_secim_yapilir(tmp_path):
     salon = S8Simulator(FakeS8(), duid='a', name='Salondaki')
     ust = S8Simulator(FakeS8(), duid='b', name='Üst kattaki')
@@ -261,7 +281,8 @@ async def test_birden_fazla_robotta_secim_yapilir(tmp_path):
             ('b', 'Üst kattaki', 'Roborock S8'),
         ]
         await w.send('select', id='b')
-        assert (await w.until('session', phase='ready'))['device']['name'] == 'Üst kattaki'
+        ready = await w.until('session', phase='ready')
+        assert (ready['device']['name'], ready['robots']) == ('Üst kattaki', 2)
         await w.until('map')
         await w.send('arm', on=True)
         await w.until('armed', on=True)

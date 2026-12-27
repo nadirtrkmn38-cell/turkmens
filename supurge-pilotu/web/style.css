@@ -69,6 +69,8 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
 #title h1 { font-size: clamp(60px, 7.6vw, 112px); line-height: 0.86; color: #fff; text-shadow: 0 3px 0 rgb(4 64 61 / 0.35); }
 #title p { font-size: 19px; line-height: 1.42; max-width: 34ch; color: #042f2c; text-wrap: balance; }
 #actions { display: flex; flex-wrap: wrap; gap: 12px; }
+#account { display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; font-size: 16px; line-height: 1.35; color: #042f2c; overflow-wrap: anywhere; }
+#account button { min-height: 44px; padding: 0; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
 body:not([data-screen="title"]) #title { display: none; }
 body.asking #title { visibility: hidden; }
 

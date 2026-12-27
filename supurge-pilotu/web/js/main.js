@@ -27,6 +27,7 @@ const STATES = {
 };
 const SELF_MOVING = new Set(['cleaning', 'returning', 'goto']);
 const DOCKED = new Set(['charging', 'charged']);
+const SIGNED_IN = new Set(['connecting', 'choose', 'failed', 'ready']);
 
 /** Bu tarayıcıda kalan tercihler. Depolama kapalıysa sessizce varsayılana döner. */
 const store = {
@@ -526,6 +527,9 @@ function closeEditor() {
 /** Köprünün oturum durumunu ekrana yansıtır. */
 function followSession() {
   const ready = session.phase === 'ready' && bridge?.map;
+  const mail = SIGNED_IN.has(session.phase) ? session.email || '' : '';
+  for (const el of document.querySelectorAll('.mail')) setText(el, mail);
+  $('account').hidden = !mail;
   if (document.body.dataset.screen === 'title') {
     setText($('go-main'), ready ? `${session.device.name} ile sür` : 'Robotuma bağlan');
   }
@@ -565,7 +569,7 @@ function listDevices() {
   }
   if (!session.devices?.length) {
     const p = document.createElement('p');
-    p.textContent = 'Bu hesapta robot yok. Robotun Mi Home uygulamasına ekliyse önce Roborock uygulamasına taşıman gerekir.';
+    p.textContent = 'Bu hesapta robot yok. Robotun başka bir e-postaya kayıtlıysa onunla bağlan. Mi Home uygulamasına ekliyse önce Roborock uygulamasına taşıman gerekir.';
     box.append(p);
   }
   openSheet('devices');
@@ -626,7 +630,15 @@ function openBridge() {
 
 /** connect.html'deki giriş, robot seçme ve uyarı pencerelerinin düğmeleri. */
 function wireBridge() {
-  for (const b of document.querySelectorAll('[data-logout]')) b.onclick = () => bridge.send('logout');
+  for (const b of document.querySelectorAll('[data-logout]')) {
+    b.onclick = () => {
+      wantRobot = true; // çıkınca yeni hesabın e-posta penceresi açılsın
+      bridge.send('logout');
+    };
+  }
+  $('account-change').onclick = () => openSheet('account');
+  $('m-account').onclick = () => openSheet('account');
+  $('account-keep').onclick = closeSheet;
 
   const submit = (step, send) => {
     const form = document.querySelector(`form[data-step="${step}"]`);
@@ -725,7 +737,8 @@ function wire() {
 }
 
 function openMenu() {
-  $('m-switch').hidden = link.kind !== 'bridge';
+  $('m-switch').hidden = link.kind !== 'bridge' || !(session.robots > 1);
+  $('m-account').hidden = link.kind !== 'bridge';
   openSheet('menu');
   showFacts();
 }

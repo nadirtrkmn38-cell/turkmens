@@ -91,6 +91,7 @@ class Session:
             ]
         if self._robot:
             info['device'] = {'id': self._robot.id, 'name': self._robot.name}
+            info['robots'] = len(self._robots)
         if self._msg:
             info['msg'] = self._msg
         return info

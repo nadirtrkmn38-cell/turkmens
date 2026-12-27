@@ -75,8 +75,8 @@ Robot istasyondaysa önce hangi yöne süreceğin ekranda yazar.
 - Program yalnızca bu bilgisayardan açılabilen bir adreste (`127.0.0.1`) çalışır; ev ağındaki
   başka cihazlar ona bağlanamaz.
 - Oturum bilgin kullanıcı klasöründeki `.supurge-pilotu` içinde durur ve yalnızca Roborock'un kendi
-  sunucularına gönderilir. Menüde **Robotu ya da hesabı değiştir**, sonra **Hesaptan çık** dersen
-  silinir.
+  sunucularına gönderilir. Açılış ekranında ya da menüde **Hesabı değiştir** dersen silinir ve başka
+  bir hesapla bağlanabilirsin.
 - Programı tamamen kaldırmak için `.supurge-pilotu` klasörünü ve indirdiğin klasörü silmen yeterli.
 
 ## Sorun çıkarsa
@@ -84,6 +84,7 @@ Robot istasyondaysa önce hangi yöne süreceğin ekranda yazar.
 | Belirti | Çözüm |
 | --- | --- |
 | Kod gelmiyor | Gereksiz klasörüne bak. E-posta, Roborock uygulamasındakiyle aynı olmalı. |
+| Yanlış hesapla bağlandım | Açılış ekranında **Hesabı değiştir**'e bas, öteki e-postayı yaz. |
 | "Robotta kayıtlı harita yok" | Roborock uygulamasından evin haritasını çıkar, sonra yeniden dene. |
 | "Robot yanıt vermiyor" | Robot açık, şarjlı ve Wi-Fi'a bağlı mı, bak. |
 | Sol üstte "İnternet" yazıyor | Bilgisayar robotla aynı ağda değil. Sürüş yine çalışır ama gecikir. |

@@ -21,6 +21,7 @@
     <button id="go-main" class="button strong" disabled>Ev hazırlanıyor…</button>
     <button id="go-other" class="button plain" hidden></button>
   </div>
+  <div id="account" hidden><span><b class="mail"></b> hesabı bağlı</span><button id="account-change">Hesabı değiştir</button></div>
 </main>
 
 <section id="sheet" class="sheet" hidden aria-live="polite">
@@ -56,7 +57,8 @@
       <label class="row"><b>Duvara yaklaşınca yavaşla</b><span>Robotu durdurmaz, yalnızca yumuşatır</span><input type="checkbox" id="s-assist"></label>
       <label class="row"><b>Direksiyonu ters çevir</b><span>Sol ve sağ yer değiştirir</span><input type="checkbox" id="s-invert"></label>
       <label class="row"><b>Motor sesi</b><span>Hıza göre değişen süpürge sesi</span><input type="checkbox" id="s-sound"></label>
-      <button class="row" id="m-switch"><b>Robotu ya da hesabı değiştir</b><span>Başka robot seç veya hesaptan çık</span></button>
+      <button class="row" id="m-switch"><b>Robotu değiştir</b><span>Hesabındaki başka bir robotu seç</span></button>
+      <button class="row" id="m-account"><b>Hesabı değiştir</b><span><span class="mail"></span> hesabından çık, başkasıyla bağlan</span></button>
       <button class="row" id="m-home"><b>Ana ekrana dön</b><span>Robot olduğu yerde durur</span></button>
     </div>
     <p class="fine" id="facts"></p>
