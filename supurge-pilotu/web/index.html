@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="tr" data-bridge="none">
+<head>
+<meta charset="utf-8">
+<title>Süpürge Pilotu</title>
+<meta name="claude:search" content="Robot süpürgeyi 3D bir evin içinde sürdüren, oyun gibi bir sayfa. Kumanda kolu, klavye ya da oyun koluyla süpürge sürülür; takip, süpürge gözü ve kuşbakışı kameraları, eşya yerleştirme ve kilimli, turkuaz fonlu örnek bir Türk evi vardır. Robot vacuum driving simulator, 3D dollhouse, remote control game.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2aa79f">
+<link rel="stylesheet" href="style.css">
+<link rel="modulepreload" href="vendor/three/three.module.min.js">
+<link rel="modulepreload" href="vendor/three/three.core.min.js">
+</head>
+<body data-screen="title">
+
+<canvas id="view" aria-label="Evin 3D görünümü"></canvas>
+
+<main id="title">
+  <h1>Süpürge Pilotu</h1>
+  <p id="lead">Evini 3D gör, direksiyona geç. Ekranda nereye sürersen robotun da gerçekten oraya gider.</p>
+  <div id="actions">
+    <button id="go-main" class="button strong" disabled>Ev hazırlanıyor…</button>
+    <button id="go-other" class="button plain" hidden></button>
+  </div>
+  <div id="account" hidden><span><b class="mail"></b> hesabı bağlı</span><button id="account-change">Hesabı değiştir</button></div>
+</main>
+
+<section id="sheet" class="sheet" hidden aria-live="polite">
+  <button id="sheet-close" class="icon" aria-label="Kapat"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+
+  <div data-step="how">
+    <h2>Kendi robotunla sürmek için</h2>
+    <p>Bu sayfa örnek evi gösterir. Gerçek robota komut göndermek için aynı uygulamanın evindeki bir bilgisayarda çalışması gerekir, çünkü robotla ev ağı üzerinden konuşur.</p>
+    <ol>
+      <li>Robotun Roborock uygulamasına ekli ve evin haritası çıkarılmış olsun.</li>
+      <li>Projedeki <b>supurge-pilotu</b> klasörünü bilgisayara indir.</li>
+      <li>Windows’ta <b>baslat.bat</b> dosyasına çift tıkla. Mac’te adımlar klasördeki <b>README</b> dosyasında.</li>
+      <li>Roborock e-postanı yaz, gelen kodu gir, robotunu seç.</li>
+    </ol>
+    <button class="button strong" data-close>Tamam, örnek evde devam</button>
+  </div>
+
+  <!-- bağlantı pencereleri -->
+
+  <div data-step="interrupt">
+    <h2 id="interrupt-title"></h2>
+    <p>Direksiyona geçersen şu anki işi yarıda kalır.</p>
+    <button class="button strong" id="interrupt-ok">Durdur ve direksiyona geç</button>
+    <button class="button plain" data-close>Vazgeç</button>
+  </div>
+
+  <div data-step="menu">
+    <h2>Menü</h2>
+    <div class="rows">
+      <button class="row" id="m-dock"><b>İstasyona dön</b><span>Robot kendi yolunu bulup şarja gider</span></button>
+      <button class="row" id="m-find"><b>Robotu bul</b><span>Robot sesli olarak yerini belli eder</span></button>
+      <button class="row" id="m-furnish"><b>Eşya yerleştir</b><span>Koltuk, yatak, masa… evini kendine benzet</span></button>
+      <label class="row"><b>Duvara yaklaşınca yavaşla</b><span>Robotu durdurmaz, yalnızca yumuşatır</span><input type="checkbox" id="s-assist"></label>
+      <label class="row"><b>Direksiyonu ters çevir</b><span>Sol ve sağ yer değiştirir</span><input type="checkbox" id="s-invert"></label>
+      <label class="row"><b>Motor sesi</b><span>Hıza göre değişen süpürge sesi</span><input type="checkbox" id="s-sound"></label>
+      <button class="row" id="m-switch"><b>Robotu değiştir</b><span>Hesabındaki başka bir robotu seç</span></button>
+      <button class="row" id="m-account"><b>Hesabı değiştir</b><span><span class="mail"></span> hesabından çık, başkasıyla bağlan</span></button>
+      <button class="row" id="m-home"><b>Ana ekrana dön</b><span>Robot olduğu yerde durur</span></button>
+    </div>
+    <p class="fine" id="facts"></p>
+  </div>
+</section>
+
+<div id="hud" hidden>
+  <header>
+    <div id="status">
+      <b id="name"></b>
+      <span id="state"></span>
+      <span id="battery"><svg viewBox="0 0 26 14" aria-hidden="true"><rect x="1" y="1" width="21" height="12" rx="3"/><rect id="cell" x="3" y="3" width="17" height="8" rx="1.5"/><path d="M24 5v4"/></svg><i id="percent"></i></span>
+      <span id="net"></span>
+    </div>
+    <div id="views" role="radiogroup" aria-label="Kamera">
+      <button role="radio" data-view="chase"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="15" rx="8" ry="4.5"/><path d="M12 9V3M9 5.5L12 3l3 2.5"/></svg>Takip</button>
+      <button role="radio" data-view="eye"><svg viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg>Göz</button>
+      <button role="radio" data-view="top"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 11h7M11 4v10M15 20v-6h5"/></svg>Üstten</button>
+    </div>
+    <button id="menu" class="icon" aria-label="Menü"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </header>
+
+  <div id="banner" role="status" hidden><span id="banner-text"></span><button id="banner-act" hidden></button></div>
+  <button id="goto" class="button strong" hidden>Buraya git</button>
+
+  <footer id="cockpit">
+    <div id="gauge"><b id="room"></b><span><i id="speed">0,00</i> m/sn</span></div>
+    <div id="helm">
+      <div id="stick" aria-label="Kumanda kolu"><i id="knob"></i></div>
+      <div id="keys" aria-hidden="true">
+        <kbd data-key="up">W</kbd><kbd data-key="left">A</kbd><kbd data-key="down">S</kbd><kbd data-key="right">D</kbd>
+      </div>
+    </div>
+    <div id="gears" role="radiogroup" aria-label="Hız">
+      <button role="radio" data-gear="slow">Yavaş</button><button role="radio" data-gear="normal">Normal</button><button role="radio" data-gear="fast">Hızlı</button>
+    </div>
+    <button id="arm" class="button strong">Direksiyona geç</button>
+    <button id="stop">DUR</button>
+  </footer>
+
+  <footer id="tray" hidden>
+    <div id="bar">
+      <h2>Eşya yerleştir</h2>
+      <span id="tray-hint" role="status"></span>
+      <div id="tools">
+        <button class="button small" id="t-turn">Döndür</button>
+        <button class="button small" id="t-smaller" aria-label="Küçült">−</button>
+        <button class="button small" id="t-bigger" aria-label="Büyüt">+</button>
+        <button class="button small" id="t-delete">Sil</button>
+        <button class="button small" id="t-undo">Geri al</button>
+      </div>
+      <button class="button small strong" id="t-done">Bitti</button>
+    </div>
+    <div id="shelf"></div>
+  </footer>
+</div>
+
+<noscript>Bu sayfa 3D çizim için JavaScript kullanır.</noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

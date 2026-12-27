@@ -1,0 +1,10 @@
+{
+  "name": "supurge-pilotu",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Roborock süpürgeyi 3D ev görünümünden sürmek için yerel uygulama",
+  "type": "module",
+  "scripts": {
+    "test": "node --test \"tests/js/*.test.js\""
+  }
+}

@@ -1,0 +1,51 @@
+  <!-- Gerçek robota bağlanma pencereleri. Bilgisayardaki program bunları index.html'e ekler (pilot/server.py);
+       tek başına yayınlanan örnek ev sayfasında giriş formu bulunmaz. -->
+
+  <form data-step="email">
+    <h2>Roborock hesabına bağlan</h2>
+    <p>Roborock uygulamasında kullandığın e-postayı yaz. Sana tek kullanımlık bir kod gelecek; şifren istenmez.</p>
+    <label for="email">E-posta</label>
+    <input id="email" type="email" autocomplete="email" inputmode="email" required>
+    <button class="button strong">Kod gönder</button>
+  </form>
+
+  <form data-step="code">
+    <h2>Gelen kodu yaz</h2>
+    <p><span id="sent-to"></span> adresine bir kod gönderdik. Birkaç dakika içinde gelmezse gereksiz klasörüne bak.</p>
+    <label for="code">Kod</label>
+    <input id="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9 ]{4,8}" maxlength="8" required>
+    <button class="button strong">Bağlan</button>
+    <button type="button" class="button plain" id="other-mail">Başka e-posta kullan</button>
+  </form>
+
+  <div data-step="devices">
+    <h2>Hangi robotu süreceksin?</h2>
+    <p><b class="mail"></b> hesabı bağlı.</p>
+    <div id="devices"></div>
+    <button class="button plain" data-logout>Başka hesapla bağlan</button>
+  </div>
+
+  <div data-step="busy">
+    <h2 id="busy-title">Robota bağlanılıyor</h2>
+    <p id="busy-text"></p>
+    <div class="track" aria-hidden="true"><i></i></div>
+    <button class="button plain" id="busy-retry" hidden>Yeniden dene</button>
+    <button class="button plain" id="busy-logout" data-logout hidden>Başka hesapla bağlan</button>
+  </div>
+
+  <div data-step="account">
+    <h2>Hesabı değiştir</h2>
+    <p>Şu an <b class="mail"></b> hesabı bağlı. Çıkınca giriş bilgisi bu bilgisayardan silinir. Yerleştirdiğin eşyalar kalır.</p>
+    <button class="button strong" data-logout>Çık ve başka hesapla bağlan</button>
+    <button class="button plain" id="account-keep">Vazgeç</button>
+  </div>
+
+  <div data-step="safety">
+    <h2>İlk sürüşten önce</h2>
+    <ul>
+      <li>Robotu görebildiğin yerde dur. Ekran değil, gözün esas.</li>
+      <li>Merdiven ve basamak yakınında sürme; düşme sensörüne güvenme.</li>
+      <li><b>DUR</b> düğmesi ve klavyede boşluk tuşu robotu her an durdurur. Bağlantı koparsa robot en geç bir saniyede kendiliğinden durur.</li>
+    </ul>
+    <button class="button strong" id="safety-ok">Anladım, direksiyona geç</button>
+  </div>
